@@ -2,6 +2,7 @@
   <img src="docs/images/banner.svg" alt="Awesome Andalucia">
   <br><br>
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
+  <a href="https://owndata.club/projects/awesome-lists/"><img src="https://owndata.club/assets/badge/member.svg" alt="Member of OwnDataClub"></a>
   <br><br>
   <p>Una selección de software open source que da soporte específico a Andalucía, sus municipios, universidades e instituciones.</p>
   <p>Búscalos en <a href="https://geiserx.github.io/awesome-andalucia/">geiserx.github.io/awesome-andalucia</a>.</p>
