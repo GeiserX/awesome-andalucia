@@ -79,7 +79,7 @@ Las insignias se generan automáticamente con `scripts/transform-readme.py`. Par
 
 ## Mínimo para entrar: rechazo directo
 
-La lista recoge software con recorrido. Se cierra la PR sin más revisión si, el día en que se abre, el repositorio cumple **cualquiera** de estas condiciones.
+La lista recoge software con recorrido. Se cierra una PR de alta sin más revisión si, el día en que se abre, el repositorio cumple **cualquiera** de estas condiciones.
 
 - Tiene **menos de 5 estrellas**.
 - Tiene **menos de 3 meses**. Cuenta la fecha del primer commit; si el autor lo movió desde otro repositorio, cuenta la del original.
@@ -88,10 +88,10 @@ La lista recoge software con recorrido. Se cierra la PR sin más revisión si, e
 
 El software publicado por un organismo oficial (un ministerio, una comunidad autónoma, un ayuntamiento, `ctt-gob-es`) solo está exento del mínimo de estrellas y de los 3 meses de historia. También necesita un commit en la rama por defecto en los últimos 12 meses.
 
+Para comprobar la actividad, busca en el historial de la rama por defecto un commit fechado entre la fecha de apertura de la PR menos 12 meses y el momento de abrirla, incluidos ambos extremos. Usa la fecha del committer. Si el último commit cae fuera del plazo, revisa los anteriores antes de rechazar la propuesta. Para un alta directa, cuenta los 12 meses desde la fecha de alta hacia atrás.
+
 ```bash
 gh api repos/<owner>/<repo> --jq '{estrellas: .stargazers_count, creado: .created_at}'
-# Fecha del último commit en la rama por defecto.
-gh api "repos/<owner>/<repo>/commits?per_page=1" --jq '.[0].commit.committer.date'
 # Fecha del primer commit: la última página de commits, de uno en uno.
 # Las dos llamadas leen el mismo SHA, así un commit nuevo no mueve la última página.
 # Para con error si una llamada falla, si hay más páginas sin enlace a la última o si no sale una fecha,
@@ -115,9 +115,9 @@ Respuesta al cerrar, en pocas líneas y sin pedir estrella:
 
 > Gracias por la propuesta. La cierro porque el repositorio todavía no llega al mínimo de la lista: 5 estrellas y 3 meses de historia. Lo que falta: <las estrellas, la historia o las dos cosas>. Hoy tiene <N> estrellas y su primer commit es del <fecha>. Cuando llegue al mínimo, vuelve a mandarlo y lo miro.
 
-Si no ha habido actividad en los últimos 12 meses, indica la fecha del último commit.
+Si no hubo actividad en los últimos 12 meses antes de abrir la PR, indica la fecha del último commit anterior a la propuesta.
 
-> Gracias por la propuesta. La cierro porque no hay ningún commit en la rama por defecto en los últimos 12 meses. El último es del <fecha>. Cuando se retome el proyecto, vuelve a mandarlo y lo miro.
+> Gracias por la propuesta. La cierro porque cuando abriste la PR el <fecha> no había ningún commit en la rama por defecto en los últimos 12 meses. El último hasta entonces era del <fecha>. Si el proyecto ya cumple el mínimo, vuelve a mandarlo y lo miro.
 
 Si el motivo es que copia los datos de otro sitio sin el código que los genera, dilo en su lugar:
 
